@@ -1,0 +1,2 @@
+This is a test text file for upload bypass testing.
+It contains benign content and is safe for testing.

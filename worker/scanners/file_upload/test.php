@@ -1,0 +1,1 @@
+<?php /* safe-test-payload - not executable outside a controlled test */ echo 'UPLOAD_TEST_OK'; ?>

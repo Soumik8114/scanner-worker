@@ -1,0 +1,18 @@
+# SQL Injection Common Payloads
+' OR '1'='1
+' OR 1=1 --
+' OR 1=1 /*
+' OR 'a'='a
+'; DROP TABLE users; --
+' UNION SELECT NULL, NULL, NULL --
+' AND SLEEP(5) --
+' OR 1=1 LIMIT 1 --
+admin' --
+' OR 'x'='x
+
+# SQLMap-style detection
+*
+,
+[,
+]
+)
