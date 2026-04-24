@@ -3,7 +3,7 @@ Database models for storing scan findings and results.
 """
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, Text, DateTime, Enum, Float
-from sqlalchemy.dialects.postgresql import JSON
+from sqlalchemy import JSON
 from worker.connections import Base
 import enum
 

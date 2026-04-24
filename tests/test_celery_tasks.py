@@ -19,23 +19,25 @@ def cache_mock():
     return MagicMock()
 
 
-def test_dispatch_scan_unknown_scanner():
+def test_dispatch_scan_unknown_scanner(db_session):
     """Test dispatch_scan with unknown scanner type."""
-    with pytest.raises(ValueError, match="Unknown scanner type"):
-        dispatch_scan("http://example.com", "unknown_scanner")
+    with patch("worker.tasks.scan_dispatcher.SessionLocal") as mock_session_local:
+        mock_session_local.return_value = db_session
+        with patch("worker.tasks.scan_dispatcher.cache"):
+            result = dispatch_scan("http://example.com", "unknown_scanner")
+            assert result["status"] == "failed"
+            assert "Unknown scanner type" in result["error"]
 
 
 def test_dispatch_scan_success(db_session, cache_mock):
     """Test successful scan dispatch."""
     with patch("worker.tasks.scan_dispatcher.SessionLocal") as mock_session_local:
         with patch("worker.tasks.scan_dispatcher.cache", cache_mock):
-            with patch("worker.tasks.scan_dispatcher.s3_client") as mock_s3:
-                mock_session_local.return_value = db_session
-                mock_s3.upload_bytes.return_value = True
+            mock_session_local.return_value = db_session
 
-                # This would test the dispatch flow
-                # result = dispatch_scan("http://example.com", "sqli_xss")
-                # assert result["status"] in ["completed", "failed"]
+            # This would test the dispatch flow
+            # result = dispatch_scan("http://example.com", "sqli_xss")
+            # assert result["status"] in ["completed", "failed"]
 
 
 def test_dispatch_scan_error_handling(db_session):
